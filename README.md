@@ -1,71 +1,43 @@
-# auto-commenter README
+# AI Auto Commenter for VS Code
 
-This is the README for your extension "auto-commenter". After writing up a brief description, we recommend including the following sections.
+![Version](https://img.shields.io/visual-studio-marketplace/v/MDSaifulIslamTamim.auto-commenter)
+![Installs](https://img.shields.io/visual-studio-marketplace/i/MDSaifulIslamTamim.auto-commenter)
+
+Supercharge your coding workflow with **AI Auto Commenter**, a powerful VS Code extension that leverages Google's Gemini API to automatically generate professional, readable, and multi-language code comments.
+
+
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+-   **Comment Selected Code**: Select any piece of code and instantly get a detailed comment block explaining its functionality, parameters, and return values.
+-   **Comment Entire File**: Let the AI analyze your entire file and intelligently add comments where they are most needed, improving overall code readability and maintainability.
+-   **Multi-Language Support**: Works with a wide variety of programming languages like JavaScript, TypeScript, Python, Java, C++, and more.
+-   **Powered by Gemini**: Utilizes the advanced capabilities of Google's Gemini Pro model for high-quality, context-aware comments.
 
-For example if there is an image subfolder under your extension project workspace:
+## How to Use
 
-\!\[feature X\]\(images/feature-x.png\)
+1.  **Install the Extension**: Find "AI Auto Commenter" in the VS Code Marketplace and click Install.
+2.  **Set Your API Key**:
+    -   Open VS Code Settings (`Ctrl` + `,`).
+    -   Search for "AI Auto Commenter".
+    -   Enter your Google Gemini API Key in the `auto-commenter.geminiApiKey` field. You can get a free API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
+3.  **Generate Comments**:
+    -   **For Selected Code**:
+        -   Select a function or block of code.
+        -   Press `Ctrl+Shift+C` (or `Cmd+Shift+C` on Mac).
+        -   Alternatively, open the Command Palette (`Ctrl+Shift+P`) and run **"AI: Auto Comment Selected Code"**.
+    -   **For Entire File**:
+        -   Open the file you want to comment.
+        -   Open the Command Palette (`Ctrl+Shift+P`) and run **"AI: Auto Comment Entire File"**.
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## Configuration
 
-## Requirements
+-   `auto-commenter.geminiApiKey`: Your personal API key for the Google Gemini API.
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+## Contributing
 
-## Extension Settings
-
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
+Contributions are welcome! If you have ideas for new features or find a bug, please open an issue or submit a pull request on our [GitHub Repository](https://github.com/tamimbost/Auto-Commenter).
 
 ---
 
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+**Enjoy a smarter way to document your code!**

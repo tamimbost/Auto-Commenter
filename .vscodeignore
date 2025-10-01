@@ -1,14 +1,35 @@
-.vscode/**
-.vscode-test/**
-out/**
-node_modules/**
-src/**
+# Node modules (not needed, already bundled)
+node_modules
+
+# Source code (we use dist instead)
+src
+
+# Build artifacts
+out
+dist/*.map
+
+# VS Code configs
+.vscode
+.vscode-test.mjs
+*.code-workspace
+
+# Logs
+*.log
+npm-debug.*
+
+# Git files
+.git
 .gitignore
-.yarnrc
+
+# Config / Build scripts (not needed in published extension)
+tsconfig.json
 webpack.config.js
-vsc-extension-quickstart.md
-**/tsconfig.json
-**/eslint.config.mjs
-**/*.map
-**/*.ts
-**/.vscode-test.*
+eslint.config.mjs
+
+# Optional docs (keep README.md if you want it on Marketplace)
+CHANGELOG.md
+
+# Lock files (optional)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

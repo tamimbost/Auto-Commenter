@@ -1,16 +1,121 @@
 {
   "name": "auto-commenter",
   "displayName": "Auto Commenter",
-  "description": "AI Powered Vs Code extenstion that automatically generates professional, readable , and multi-language code comments for selected code or entire files with just one click ",
-  "version": "0.0.1",
+  "description": "AI-powered VS Code extension that automatically generates professional, readable, and multi-language code comments for selected code or entire files with just one click using Google's Gemini API.",
+  "version": "0.1.1",
+  "publisher": "sitamim",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tamimbost/Auto-Commenter.git"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/tamimbost/Auto-Commenter",
+  "bugs": {
+    "url": "https://github.com/tamimbost/Auto-Commenter/issues"
+  },
   "engines": {
-    "vscode": "^1.104.0"
+    "vscode": "^1.80.0"
   },
   "categories": [
+    "Programming Languages",
     "Other"
   ],
+  "keywords": [
+    "ai",
+    "artificial intelligence",
+    "gemini",
+    "google gemini",
+    "ai assistant",
+    "ai copilot",
+    "gpt",
+    "machine learning",
+    "code generation",
+    "ai coding",
+    "comment",
+    "auto comment",
+    "auto commenter",
+    "documentation",
+    "auto doc",
+    "docstring",
+    "jsdoc",
+    "phpdoc",
+    "pydoc",
+    "code comment",
+    "function comment",
+    "automatic",
+    "generate comment",
+    "code helper",
+    "commenter",
+    "refactor",
+    "code quality",
+    "clean code",
+    "readable code",
+    "developer tool",
+    "productivity",
+    "booster",
+    "efficiency",
+    "dev tool",
+    "software development",
+    "documentation tool",
+    "programming",
+    "coding",
+    "editor",
+    "source code",
+    "javascript",
+    "typescript",
+    "js",
+    "ts",
+    "python",
+    "py",
+    "java",
+    "c#",
+    "csharp",
+    "c",
+    "c++",
+    "cpp",
+    "go",
+    "golang",
+    "rust",
+    "ruby",
+    "php",
+    "swift",
+    "kotlin",
+    "dart",
+    "flutter",
+    "html",
+    "css",
+    "scss",
+    "less",
+    "json",
+    "yaml",
+    "sql",
+    "markdown",
+    "markup",
+    "all language",
+    "multi language",
+    "polyglot",
+    "code language",
+    "syntax",
+    "vscode",
+    "visual studio code",
+    "vs code extension",
+    "editor extension",
+    "tool",
+    "utility",
+    "addon",
+    "vscode tool",
+    "one click",
+    "quick",
+    "shortcut",
+    "selection",
+    "selected code",
+    "developer extension",
+    "intellisense"
+  ],
+  "icon": "images/icon.png",
   "activationEvents": [
-    "onCommand:auto-commenter.autoComment"
+    "onCommand:auto-commenter.autoComment",
+    "onCommand:auto-commenter.autoCommentFile"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -18,44 +123,64 @@
       {
         "command": "auto-commenter.autoComment",
         "title": "AI: Auto Comment Selected Code"
+      },
+      {
+        "command": "auto-commenter.autoCommentFile",
+        "title": "AI: Auto Comment Entire File"
       }
     ],
-
-    "keybindings": [
-      {
-        "command": "auto-commenter.autoComment",
-        "key": "ctrl+shift+c",
-        "mac": "cmd+shift+c",
-        "when": "editorTextFocus"
+"keybindings": [
+  {
+    "command": "auto-commenter.autoComment",
+    "key": "ctrl+shift+c",
+    "mac": "cmd+shift+c",
+    "when": "editorTextFocus"
+  },
+  {
+    "command": "auto-commenter.autoCommentFile",
+    "key": "ctrl+shift+f",
+    "mac": "cmd+shift+f",
+    "when": "editorTextFocus"
+  }
+],
+    "configuration": {
+      "title": "AI Auto Commenter",
+      "properties": {
+        "auto-commenter.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Google Gemini API Key.",
+          "markdownDescription": "Enter your Google Gemini API Key here. You can get one from [Google AI Studio](https://aistudio.google.com/app/apikey)."
+        }
       }
-    ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",
     "compile": "webpack",
     "watch": "webpack --watch",
     "package": "webpack --mode production --devtool hidden-source-map",
-    "compile-tests": "tsc -p . --outDir out",
-    "watch-tests": "tsc -p . -w --outDir out",
-    "pretest": "npm run compile-tests && npm run compile && npm run lint",
-    "lint": "eslint src",
-    "test": "vscode-test"
+    "lint": "eslint src --ext ts",
+    "pretest": "npm run compile && npm run lint",
+    "test": "vscode-test",
+    "clean": "rimraf dist out"
   },
   "devDependencies": {
-    "@types/mocha": "^10.0.10",
-    "@types/node": "22.x",
-    "@types/vscode": "^1.104.0",
-    "@typescript-eslint/eslint-plugin": "^8.42.0",
-    "@typescript-eslint/parser": "^8.42.0",
-    "@vscode/test-cli": "^0.0.11",
-    "@vscode/test-electron": "^2.5.2",
-    "eslint": "^9.34.0",
-    "ts-loader": "^9.5.4",
-    "typescript": "^5.9.2",
-    "webpack": "^5.101.3",
-    "webpack-cli": "^6.0.1"
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^7.10.0",
+    "@typescript-eslint/parser": "^7.10.0",
+    "@vscode/test-cli": "^0.0.9",
+    "@vscode/test-electron": "^2.3.9",
+    "eslint": "^8.57.0",
+    "rimraf": "^5.0.7",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.4.5",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^5.1.4"
   },
   "dependencies": {
-    "@google/genai": "^1.21.0"
+    "@google/generative-ai": "^0.24.1"
   }
 }
