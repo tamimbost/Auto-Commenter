@@ -129,20 +129,20 @@
         "title": "AI: Auto Comment Entire File"
       }
     ],
-"keybindings": [
-  {
-    "command": "auto-commenter.autoComment",
-    "key": "ctrl+shift+c",
-    "mac": "cmd+shift+c",
-    "when": "editorTextFocus"
-  },
-  {
-    "command": "auto-commenter.autoCommentFile",
-    "key": "ctrl+shift+f",
-    "mac": "cmd+shift+f",
-    "when": "editorTextFocus"
-  }
-],
+    "keybindings": [
+      {
+        "command": "auto-commenter.autoComment",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "auto-commenter.autoCommentFile",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f",
+        "when": "editorTextFocus"
+      }
+    ],
     "configuration": {
       "title": "AI Auto Commenter",
       "properties": {
@@ -181,6 +181,8 @@
     "webpack-cli": "^5.1.4"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1"
+    "@google/generative-ai": "^0.24.1",
+    "@types/node-fetch": "^2.6.13",
+    "node-fetch": "^3.3.2"
   }
 }
